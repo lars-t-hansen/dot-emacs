@@ -15,6 +15,7 @@
 ;; https://github.com/lars-t-hansen/gotags, defers to etags for non-Go sources
 (setq etags-program-name "gotags")
 (setq tags-case-fold-search nil)
+(setq etags-regen-program-options '("--quiet"))
 (if (or (> emacs-major-version 30)
 	(and (= emacs-major-version 30) (>= emacs-minor-version 1)))
     (etags-regen-mode 1))
