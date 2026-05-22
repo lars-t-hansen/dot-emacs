@@ -62,6 +62,10 @@
 	  (lambda ()
 	    (standard-settings nil)))
 
+(add-hook 'fortran-mode-hook
+	  (lambda ()
+	    (standard-settings nil)))
+
 (add-hook 'java-mode-hook
 	  (lambda ()
 	    (standard-settings nil)
