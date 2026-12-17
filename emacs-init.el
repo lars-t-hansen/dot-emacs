@@ -1,3 +1,5 @@
+;; -*- lexical-binding: nil; -*-
+
 ;; Workaround for package system on older emacsen, see https://stable.melpa.org/#/getting-started
 
 (if (or (< emacs-major-version 26)
