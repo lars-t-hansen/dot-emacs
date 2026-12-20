@@ -1,3 +1,5 @@
+;; -*- lexical-binding: nil; -*-
+
 ;; Workaround for package system on older emacsen, see https://stable.melpa.org/#/getting-started
 
 (if (or (< emacs-major-version 26)
@@ -15,6 +17,7 @@
 ;; https://github.com/lars-t-hansen/gotags, defers to etags for non-Go sources
 (setq etags-program-name "gotags")
 (setq tags-case-fold-search nil)
+(setq etags-regen-program-options '("--quiet"))
 (if (or (> emacs-major-version 30)
 	(and (= emacs-major-version 30) (>= emacs-minor-version 1)))
     (etags-regen-mode 1))
@@ -71,6 +74,10 @@
   (set-variable 'indent-tabs-mode tabs))
 
 (add-hook 'js-mode-hook
+	  (lambda ()
+	    (standard-settings nil)))
+
+(add-hook 'fortran-mode-hook
 	  (lambda ()
 	    (standard-settings nil)))
 
