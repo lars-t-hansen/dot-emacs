@@ -19,6 +19,18 @@
 	(and (= emacs-major-version 30) (>= emacs-minor-version 1)))
     (etags-regen-mode 1))
 
+;; M-? does not work properly on Scheme code, it doesn't find everything it needs to find in the
+;; Larceny sources at least, look for references tro install-millicode-support, which is in multiple
+;; files.  This is not properly understood yet, but xref-find-references is the culprit, somehow.
+;; It delegates to the semantic framework, which requires a fetcher; I think the fetcher is the
+;; problem.  Probably xref-backend-references, which calls xref-references-in-directory, which sets
+;; up the search.  When the alist is nil (as below, commented out) this should defer to grep, but
+;; grep finds nothing.  Getting some info out of semantic-symref-perform-search would be very
+;; helpful - where is it looking, what is it running?
+
+;;(require 'semantic/symref)
+;;(setq semantic-symref-tool-alist nil)
+
 (defun tool-bar-off ()
   (if (fboundp 'tool-bar-mode)
       (if (>= emacs-major-version 24)
@@ -98,6 +110,10 @@
 	    (standard-settings nil)))
 
 (add-hook 'sh-mode-hook
+	  (lambda ()
+	    (standard-settings nil)))
+
+(add-hook 'scheme-mode-hook
 	  (lambda ()
 	    (standard-settings nil)))
 
